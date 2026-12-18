@@ -75,7 +75,6 @@ card_html <- paste0(
   "<a href='https://www.newgraphenvironment.com'>",
   "<img src='cid:logo' width='150' style='width:150px; height:auto; margin-top:12px; border:0;' alt='New Graph website'>",
   "</a>",
-  "<div style='font-size:12px; color:#666666; margin-top:8px;'>New Graph Environment Ltd.</div>",
   "</div>"
 )
 
