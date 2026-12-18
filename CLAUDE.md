@@ -1,29 +1,40 @@
 # solstice_cards
 
-R scripts that build the yearly New Graph Environment solstice and Christmas card and email it.
+R scripts that build the yearly New Graph Environment solstice and Christmas card, and the email it goes out in.
 
 ## Repository Context
 
 **Repository:** NewGraphEnvironment/solstice_cards (public)
 **Primary Language:** R
 
-## Never source a card script whole
+## Sending needs the owner's go-ahead
 
-The scripts in `scripts/` are run by hand, a block at a time. They send real email: every one has a live `smtp_send()` call, and `scripts/xmas_2025.R` ends by mailing the full contact list in batches. Do not `source()` or `Rscript` them. To check a change, run only the lines that build `email`, then print it to preview. Sending anything, including a test to ourselves, needs the owner's go-ahead.
+Nothing goes out, not even a test to ourselves, until the owner says so for that send.
+
+- **2026 on:** a card script only builds the image and the email. It holds no recipients and no send call, so it is safe to run whole. Keep it that way.
+- **2025 and earlier:** `scripts/xmas_2023.R`, `xmas_2024.R` and `xmas_2025.R` have live `smtp_send()` calls, and `xmas_2025.R` ends by mailing the full contact list. Never `source()` or `Rscript` them. They are kept as a record.
 
 ## Layout
 
-- `scripts/xmas_<year>.R` - one script per year: builds the card, composes the email with `blastula`, sends it. A new year starts as a copy of the latest one.
-- `scripts/prompt_2025.txt` - the prompt behind the 2025 image.
-- `fig/` - the logo and card images. For 2025, the `_quote.png` file is the raw image with the quote added. The script only rebuilds it when it is missing, so delete it after changing the quote.
+- `scripts/xmas_<year>.R` - one script per year. Start a new year from `xmas_2026.R`.
+- `scripts/prompt_2025.txt` - the prompt behind the 2025 moon image, which the 2026 card reuses.
+- `fig/` - the logo and card images. The 2026 script lays `present.png` over the 2025 moon image, adds the quote and writes the finished card, the `_2026_quote.jpg` file.
 - `xmas_2023.Rmd` - the interactive 2023 card. It knits to `xmas_2023.html`, which is copied to `index.html`, the page GitHub Pages serves.
 
-## Sending
+## What a card script leaves behind
 
-- The Gmail login is a `blastula` key in the system keyring, with id `gmail`. The setup call is commented out at the top of each script.
-- The contact list is kept outside this repo. This repo is public: never commit recipient names or addresses.
-- The full list goes out as bcc, 70 addresses to a batch and one batch a minute, to stay under Gmail's limits.
-- The email footer links to the script and prompt on `main`, so push them before sending.
+- `card_subject` and `card_html` - the email. Images are referenced as `cid:card` and `cid:logo`.
+- `card_images` - the files behind those references, named to match.
+- A preview with the images inline, opened in the browser when run interactively.
+
+Save the card as a JPEG of a few hundred KB, not a PNG of several MB, so the email stays light.
+
+## Before a send
+
+- Push the script first: the email's "Script" link points at it on `main`.
+- The contact list and the sending step are kept outside this repo. This repo is public: never commit recipient names or addresses.
+- Everyone goes in Bcc, with our own address in To.
+- Send a test and have the owner check it before the real send.
 
 <!-- BEGIN SOUL CONVENTIONS — DO NOT EDIT BELOW THIS LINE -->
 
