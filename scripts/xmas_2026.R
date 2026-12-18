@@ -72,7 +72,9 @@ card_html <- paste0(
   "See how this card was made: ",
   "<a href='", script_url, "'>Script</a>",
   "</div>",
-  "<img src='cid:logo' width='150' style='width:150px; height:auto; margin-top:12px;' alt='New Graph logo'>",
+  "<a href='https://www.newgraphenvironment.com'>",
+  "<img src='cid:logo' width='150' style='width:150px; height:auto; margin-top:12px; border:0;' alt='New Graph website'>",
+  "</a>",
   "<div style='font-size:12px; color:#666666; margin-top:8px;'>New Graph Environment Ltd.</div>",
   "</div>"
 )
